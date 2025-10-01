@@ -8,7 +8,10 @@
   },
   "dependencies": {
     "motia": "latest",
-    "zod": "latest"
+    "zod": "latest",
+    "@langchain/langgraph": "^0.0.22",
+    "@langchain/openai": "^0.0.22",
+    "langchain": "^0.1.37"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

@@ -15,19 +15,18 @@ export class GithubService {
     }
   }
 
-  async analyzeRepo(localPath: string): Promise<any> {
-    const files = await this.getAllFiles(localPath);
-    const languageStats = this.getLanguageStats(files);
-    const readmeContent = await this.getReadmeContent(localPath);
-
-    return {
-      totalFiles: files.length,
-      languageStats,
-      readmeContent,
-    };
+  public async getRepoStructure(localPath: string): Promise<string[]> {
+    return this.getAllFiles(localPath);
   }
 
-  private async getAllFiles(dirPath: string, allFiles: string[] = []): Promise<string[]> {
+  public async readFileContent(filePath: string): Promise<string> {
+    return fs.readFile(filePath, 'utf-8');
+  }
+
+  private async getAllFiles(dirPath: string, allFiles: string[] = [], rootDir = ''): Promise<string[]> {
+    if (!rootDir) {
+      rootDir = dirPath;
+    }
     const files = await fs.readdir(dirPath);
 
     for (const file of files) {
@@ -36,9 +35,9 @@ export class GithubService {
 
       const stat = await fs.stat(filePath);
       if (stat.isDirectory()) {
-        await this.getAllFiles(filePath, allFiles);
+        await this.getAllFiles(filePath, allFiles, rootDir);
       } else {
-        allFiles.push(filePath);
+        allFiles.push(path.relative(rootDir, filePath));
       }
     }
     return allFiles;
@@ -55,7 +54,7 @@ export class GithubService {
     return stats;
   }
 
-  private async getReadmeContent(repoPath: string): Promise<string | null> {
+  public async getReadmeContent(repoPath: string): Promise<string | null> {
     const readmeNames = ['README.md', 'README.txt', 'README'];
     for (const name of readmeNames) {
       try {
