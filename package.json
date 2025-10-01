@@ -1,0 +1,18 @@
+{
+  "name": "github-research-agent",
+  "version": "1.0.0",
+  "description": "A Motia agent for GitHub repository research.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "motia dev"
+  },
+  "dependencies": {
+    "motia": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "author": "",
+  "license": "ISC"
+}
